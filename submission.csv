@@ -1,0 +1,101 @@
+candidate_id,rank,score,reasoning
+CAND_0046525,1,0.957641,"Senior Machine Learning Engineer with 6.1 years experience in ranking systems; embeddings retrieval; production ML deployment. Strong match for Redrob AI (Series A talent intelligence platform) requiring vector DBs, ranking systems, and LLM expertise; 4 core AI skills."
+CAND_0077337,2,0.923527,"Staff Machine Learning Engineer with 7 years experience in ranking systems; embeddings retrieval; production ML deployment. Strong match for Redrob AI (Series A talent intelligence platform) requiring vector DBs, ranking systems, and LLM expertise; 5 core AI skills."
+CAND_0062247,3,0.92339,"AI Engineer with 7.3 years experience in ranking systems; embeddings retrieval; production ML deployment. Strong match for Redrob AI (Series A talent intelligence platform) requiring vector DBs, ranking systems, and LLM expertise; 6 core AI skills."
+CAND_0050454,4,0.923078,"AI Engineer with 6.8 years experience in ranking systems; embeddings retrieval; production ML deployment. Strong match for Redrob AI (Series A talent intelligence platform) requiring vector DBs, ranking systems, and LLM expertise; 4 core AI skills."
+CAND_0018499,5,0.920905,"Senior Machine Learning Engineer with 7.2 years experience in ranking systems; embeddings retrieval; production ML deployment. Strong match for Redrob AI (Series A talent intelligence platform) requiring vector DBs, ranking systems, and LLM expertise; 7 core AI skills."
+CAND_0098846,6,0.919363,"AI Engineer with 7.6 years experience in ranking systems; embeddings retrieval; production ML deployment. Strong match for Redrob AI (Series A talent intelligence platform) requiring vector DBs, ranking systems, and LLM expertise; 4 core AI skills."
+CAND_0081846,7,0.91537,"Lead AI Engineer with 6.7 years experience in ranking systems; embeddings retrieval; production ML deployment. Strong match for Redrob AI (Series A talent intelligence platform) requiring vector DBs, ranking systems, and LLM expertise; 7 core AI skills."
+CAND_0039383,8,0.911531,"Applied ML Engineer with 7.1 years experience in ranking systems; embeddings retrieval; production ML deployment. Strong match for Redrob AI (Series A talent intelligence platform) requiring vector DBs, ranking systems, and LLM expertise; 5 core AI skills."
+CAND_0002025,9,0.909433,"Senior AI Engineer with 5.9 years experience in ranking systems; embeddings retrieval; production ML deployment. Strong match for Redrob AI (Series A talent intelligence platform) requiring vector DBs, ranking systems, and LLM expertise; 6 core AI skills."
+CAND_0071974,10,0.908117,"Senior AI Engineer with 7.8 years experience in ranking systems; embeddings retrieval; production ML deployment. Strong match for Redrob AI (Series A talent intelligence platform) requiring vector DBs, ranking systems, and LLM expertise; 8 core AI skills."
+CAND_0088025,11,0.90803,"Staff Machine Learning Engineer with 8.6 years experience in ranking systems; embeddings retrieval; production ML deployment. Strong match for Redrob AI (Series A talent intelligence platform) requiring vector DBs, ranking systems, and LLM expertise; 6 core AI skills."
+CAND_0029367,12,0.906941,"Senior Data Scientist with 5.7 years experience in ranking systems; embeddings retrieval; production ML deployment. Strong match for Redrob AI (Series A talent intelligence platform) requiring vector DBs, ranking systems, and LLM expertise; 6 core AI skills."
+CAND_0079387,13,0.90249,"AI Engineer with 6.9 years experience in ranking systems; embeddings retrieval; production ML deployment. Strong match for Redrob AI (Series A talent intelligence platform) requiring vector DBs, ranking systems, and LLM expertise; 6 core AI skills."
+CAND_0004402,14,0.90196,"AI Research Engineer with 6 years experience in ranking systems; production ML deployment; LLM integration. Strong match for Redrob AI (Series A talent intelligence platform) requiring vector DBs, ranking systems, and LLM expertise; 4 core AI skills."
+CAND_0069905,15,0.899755,"Applied ML Engineer with 6.6 years experience in ranking systems; embeddings retrieval; production ML deployment. Strong match for Redrob AI (Series A talent intelligence platform) requiring vector DBs, ranking systems, and LLM expertise; 4 core AI skills."
+CAND_0070398,16,0.899695,Machine Learning Engineer with 7.2 years experience in ranking systems; embeddings retrieval; production ML deployment. Note: extended notice period.
+CAND_0015065,17,0.899669,AI Research Engineer with 3.9 years experience in ranking systems; production ML deployment; deep AI/ML focus. 4 core AI skills; Pune/Noida hybrid role.
+CAND_0050876,18,0.895477,Applied ML Engineer with 6 years experience in ranking systems; embeddings retrieval; production ML deployment. 3 core AI skills; Pune/Noida hybrid role.
+CAND_0046064,19,0.894398,Senior NLP Engineer with 8.9 years experience in ranking systems; embeddings retrieval; production ML deployment. 3 core AI skills; Pune/Noida hybrid role.
+CAND_0041669,20,0.893827,Recommendation Systems Engineer with 8 years experience in ranking systems; embeddings retrieval; production ML deployment. 4 core AI skills; Pune/Noida hybrid role.
+CAND_0064326,21,0.892929,Search Engineer with 7.6 years experience in ranking systems; embeddings retrieval; production ML deployment. 3 core AI skills; Pune/Noida hybrid role.
+CAND_0006418,22,0.891955,Machine Learning Engineer with 5.7 years experience in ranking systems; production ML deployment; deep AI/ML focus. 2 core AI skills; Pune/Noida hybrid role.
+CAND_0099806,23,0.889048,AI Engineer with 4.6 years experience in ranking systems; production ML deployment; deep AI/ML focus. 4 core AI skills; Pune/Noida hybrid role.
+CAND_0009024,24,0.888931,Search Engineer with 5.2 years experience in ranking systems; embeddings retrieval; production ML deployment. 4 core AI skills; Pune/Noida hybrid role.
+CAND_0011687,25,0.888717,Senior NLP Engineer with 7.8 years experience in ranking systems; embeddings retrieval; production ML deployment. 2 core AI skills; Pune/Noida hybrid role.
+CAND_0044222,26,0.888667,AI Engineer with 7.7 years experience in ranking systems; embeddings retrieval; production ML deployment. 5 core AI skills; Pune/Noida hybrid role.
+CAND_0042029,27,0.887289,Senior Data Scientist with 6.5 years experience in ranking systems; embeddings retrieval; production ML deployment. 5 core AI skills; Pune/Noida hybrid role.
+CAND_0020877,28,0.883579,Applied ML Engineer with 5.1 years experience in ranking systems; embeddings retrieval; production ML deployment. 4 core AI skills; Pune/Noida hybrid role.
+CAND_0093912,29,0.883553,Senior Data Scientist with 5.3 years experience in ranking systems; embeddings retrieval; production ML deployment. 4 core AI skills; Pune/Noida hybrid role.
+CAND_0052682,30,0.8825,NLP Engineer with 6.6 years experience in ranking systems; embeddings retrieval; production ML deployment. 3 core AI skills; Pune/Noida hybrid role.
+CAND_0005649,31,0.881918,Senior Data Scientist with 7.4 years experience in ranking systems; embeddings retrieval; production ML deployment. 6 core AI skills; Pune/Noida hybrid role.
+CAND_0051615,32,0.881687,Search Engineer with 4.6 years experience in ranking systems; production ML deployment; deep AI/ML focus. 5 core AI skills; Pune/Noida hybrid role.
+CAND_0046132,33,0.881665,AI Research Engineer with 4.3 years experience in ranking systems; production ML deployment; deep AI/ML focus. 2 core AI skills; Pune/Noida hybrid role.
+CAND_0070485,34,0.881171,Search Engineer with 6.4 years experience in ranking systems; embeddings retrieval; production ML deployment. Note: extended notice period.
+CAND_0075574,35,0.880918,Machine Learning Engineer with 5.7 years experience in ranking systems; embeddings retrieval; production ML deployment. 2 core AI skills; Pune/Noida hybrid role.
+CAND_0079064,36,0.880303,Senior Data Scientist with 5.2 years experience in ranking systems; embeddings retrieval; production ML deployment. Note: extended notice period.
+CAND_0068811,37,0.880024,Applied ML Engineer with 8 years experience in ranking systems; embeddings retrieval; production ML deployment. 3 core AI skills; Pune/Noida hybrid role.
+CAND_0086022,38,0.878988,Senior Applied Scientist with 5.3 years experience in ranking systems; embeddings retrieval; production ML deployment. 9 core AI skills; Pune/Noida hybrid role.
+CAND_0043676,39,0.87882,Senior Software Engineer (ML) with 6.1 years experience in production ML deployment; LLM integration; deep AI/ML focus. 3 core AI skills; Pune/Noida hybrid role.
+CAND_0008295,40,0.878734,AI Research Engineer with 6.5 years experience in production ML deployment; LLM integration; deep AI/ML focus. 2 core AI skills; Pune/Noida hybrid role.
+CAND_0063585,41,0.878536,AI Research Engineer with 3.1 years experience in ranking systems; production ML deployment; deep AI/ML focus. Note: extended notice period.
+CAND_0042506,42,0.878401,Search Engineer with 4.2 years experience in ranking systems; embeddings retrieval; production ML deployment. 5 core AI skills; Pune/Noida hybrid role.
+CAND_0078002,43,0.876923,Machine Learning Engineer with 6.3 years experience in ranking systems; embeddings retrieval; production ML deployment. 3 core AI skills; Pune/Noida hybrid role.
+CAND_0094759,44,0.875751,Lead AI Engineer with 8.6 years experience in ranking systems; embeddings retrieval; production ML deployment. Note: low recruiter responsiveness.
+CAND_0028793,45,0.874793,Search Engineer with 7.2 years experience in ranking systems; embeddings retrieval; production ML deployment. Note: extended notice period.
+CAND_0080766,46,0.874332,Staff Machine Learning Engineer with 8.8 years experience in ranking systems; embeddings retrieval; production ML deployment. 4 core AI skills; Pune/Noida hybrid role.
+CAND_0037160,47,0.873797,Data Scientist with 6 years experience in ranking systems; production ML deployment; LLM integration. 3 core AI skills; Pune/Noida hybrid role.
+CAND_0072688,48,0.873703,Data Scientist with 6.9 years experience in production ML deployment; LLM integration; deep AI/ML focus. 4 core AI skills; Pune/Noida hybrid role.
+CAND_0041610,49,0.873652,Recommendation Systems Engineer with 6.7 years experience in ranking systems; embeddings retrieval; production ML deployment. 4 core AI skills; Pune/Noida hybrid role.
+CAND_0051004,50,0.873647,Senior Data Scientist with 4.7 years experience in embeddings retrieval; production ML deployment; LLM integration. 5 core AI skills; Pune/Noida hybrid role.
+CAND_0065878,51,0.873549,Senior Data Scientist with 7.8 years experience in ranking systems; embeddings retrieval; production ML deployment. 6 core AI skills; Pune/Noida hybrid role.
+CAND_0092706,52,0.872691,AI Research Engineer with 5.8 years experience in ranking systems; production ML deployment; deep AI/ML focus. Note: extended notice period.
+CAND_0024878,53,0.871333,AI Specialist with 5.7 years experience in ranking systems; production ML deployment; deep AI/ML focus. 4 core AI skills; Pune/Noida hybrid role.
+CAND_0037944,54,0.870595,Senior Data Scientist with 4.9 years experience in ranking systems; embeddings retrieval; production ML deployment. 7 core AI skills; Pune/Noida hybrid role.
+CAND_0057563,55,0.870397,NLP Engineer with 6.8 years experience in ranking systems; embeddings retrieval; production ML deployment. 4 core AI skills; Pune/Noida hybrid role.
+CAND_0052706,56,0.870322,AI Research Engineer with 5.1 years experience in production ML deployment; LLM integration; deep AI/ML focus. 4 core AI skills; Pune/Noida hybrid role.
+CAND_0025640,57,0.870315,AI Research Engineer with 5.6 years experience in ranking systems; production ML deployment; LLM integration. 3 core AI skills; Pune/Noida hybrid role.
+CAND_0005260,58,0.870202,Senior NLP Engineer with 5.2 years experience in ranking systems; embeddings retrieval; production ML deployment. 6 core AI skills; Pune/Noida hybrid role.
+CAND_0024466,59,0.869427,Search Engineer with 5.2 years experience in ranking systems; embeddings retrieval; production ML deployment. Note: extended notice period.
+CAND_0060315,60,0.869017,Senior Software Engineer (ML) with 5.4 years experience in ranking systems; production ML deployment; LLM integration. 3 core AI skills; Pune/Noida hybrid role.
+CAND_0051292,61,0.868526,Applied ML Engineer with 5.2 years experience in ranking systems; embeddings retrieval; production ML deployment. 5 core AI skills; Pune/Noida hybrid role.
+CAND_0096142,62,0.868034,Applied ML Engineer with 5 years experience in ranking systems; embeddings retrieval; production ML deployment. Note: extended notice period.
+CAND_0081321,63,0.867679,Senior Software Engineer (ML) with 5.3 years experience in ranking systems; production ML deployment; LLM integration. Note: extended notice period.
+CAND_0015967,64,0.867585,Senior Software Engineer (ML) with 5.4 years experience in ranking systems; production ML deployment; deep AI/ML focus. 3 core AI skills; Pune/Noida hybrid role.
+CAND_0043860,65,0.866488,Junior ML Engineer with 6.1 years experience in ranking systems; production ML deployment; LLM integration. 3 core AI skills; Pune/Noida hybrid role.
+CAND_0008425,66,0.865221,Senior NLP Engineer with 7.8 years experience in ranking systems; embeddings retrieval; production ML deployment. 6 core AI skills; Pune/Noida hybrid role.
+CAND_0052335,67,0.864237,Applied ML Engineer with 6.4 years experience in ranking systems; embeddings retrieval; production ML deployment. 4 core AI skills; Pune/Noida hybrid role.
+CAND_0069248,68,0.863854,AI Research Engineer with 5.4 years experience in ranking systems; production ML deployment; LLM integration. Note: extended notice period.
+CAND_0009691,69,0.863842,Applied ML Engineer with 6.2 years experience in ranking systems; embeddings retrieval; production ML deployment. Note: extended notice period.
+CAND_0091909,70,0.863506,Machine Learning Engineer with 6.9 years experience in ranking systems; embeddings retrieval; production ML deployment. 3 core AI skills; Pune/Noida hybrid role.
+CAND_0043228,71,0.863212,Applied ML Engineer with 6.8 years experience in ranking systems; embeddings retrieval; production ML deployment. 5 core AI skills; Pune/Noida hybrid role.
+CAND_0074225,72,0.863114,Machine Learning Engineer with 4.3 years experience in ranking systems; embeddings retrieval; production ML deployment. Note: extended notice period.
+CAND_0040178,73,0.862928,ML Engineer with 5 years experience in ranking systems; production ML deployment; LLM integration. 3 core AI skills; Pune/Noida hybrid role.
+CAND_0091890,74,0.861639,AI Research Engineer with 4.7 years experience in ranking systems; production ML deployment; deep AI/ML focus. 2 core AI skills; Pune/Noida hybrid role.
+CAND_0067866,75,0.861346,Senior Software Engineer (ML) with 6.4 years experience in ranking systems; production ML deployment; LLM integration. 3 core AI skills; Pune/Noida hybrid role.
+CAND_0084819,76,0.861311,Search Engineer with 4.5 years experience in ranking systems; embeddings retrieval; production ML deployment. Note: extended notice period.
+CAND_0018549,77,0.860573,Recommendation Systems Engineer with 6.8 years experience in ranking systems; embeddings retrieval; production ML deployment. 1 core AI skills; Pune/Noida hybrid role.
+CAND_0005311,78,0.860352,AI Research Engineer with 5.7 years experience in production ML deployment; LLM integration; deep AI/ML focus. Note: low recruiter responsiveness.
+CAND_0049896,79,0.860309,Search Engineer with 7.3 years experience in ranking systems; embeddings retrieval; production ML deployment. 5 core AI skills; Pune/Noida hybrid role.
+CAND_0061175,80,0.860074,AI Research Engineer with 6.7 years experience in ranking systems; production ML deployment; deep AI/ML focus. Note: extended notice period.
+CAND_0092278,81,0.859656,Senior NLP Engineer with 6.8 years experience in ranking systems; embeddings retrieval; production ML deployment. Note: low recruiter responsiveness.
+CAND_0058412,82,0.859527,Senior Software Engineer (ML) with 6.6 years experience in ranking systems; production ML deployment; LLM integration. 4 core AI skills; Pune/Noida hybrid role.
+CAND_0073007,83,0.858903,AI Specialist with 5.8 years experience in ranking systems; production ML deployment; LLM integration. 1 core AI skills; Pune/Noida hybrid role.
+CAND_0011432,84,0.8584,Senior Data Scientist with 7.6 years experience in ranking systems; embeddings retrieval; production ML deployment. 3 core AI skills; Pune/Noida hybrid role.
+CAND_0068351,85,0.858323,Lead AI Engineer with 6.4 years experience in ranking systems; production ML deployment; deep AI/ML focus. 5 core AI skills; Pune/Noida hybrid role.
+CAND_0014858,86,0.858314,AI Research Engineer with 4.9 years experience in ranking systems; production ML deployment; LLM integration. 3 core AI skills; Pune/Noida hybrid role.
+CAND_0060072,87,0.858261,Staff Machine Learning Engineer with 5.7 years experience in ranking systems; embeddings retrieval; production ML deployment. Note: low recruiter responsiveness.
+CAND_0040200,88,0.85824,AI Research Engineer with 5.5 years experience in production ML deployment; LLM integration; deep AI/ML focus. 3 core AI skills; Pune/Noida hybrid role.
+CAND_0095528,89,0.858208,Senior Data Scientist with 5.3 years experience in ranking systems; embeddings retrieval; production ML deployment. 3 core AI skills; Pune/Noida hybrid role.
+CAND_0044890,90,0.857764,AI Research Engineer with 5 years experience in production ML deployment; LLM integration; product-company background. 3 core AI skills; Pune/Noida hybrid role.
+CAND_0064904,91,0.857669,AI Engineer with 4.9 years experience in ranking systems; embeddings retrieval; production ML deployment. 3 core AI skills; Pune/Noida hybrid role.
+CAND_0015578,92,0.857606,AI Engineer with 5.4 years experience in embeddings retrieval; production ML deployment; LLM integration. 6 core AI skills; Pune/Noida hybrid role.
+CAND_0052328,93,0.85759,Recommendation Systems Engineer with 6.5 years experience in embeddings retrieval; production ML deployment; LLM integration. 7 core AI skills; Pune/Noida hybrid role.
+CAND_0078492,94,0.85755,Recommendation Systems Engineer with 5.1 years experience in ranking systems; production ML deployment; deep AI/ML focus. 3 core AI skills; Pune/Noida hybrid role.
+CAND_0030946,95,0.857397,Junior ML Engineer with 6.7 years experience in production ML deployment; LLM integration; deep AI/ML focus. 4 core AI skills; Pune/Noida hybrid role.
+CAND_0006538,96,0.857279,AI Specialist with 5.7 years experience in ranking systems; production ML deployment; LLM integration. 3 core AI skills; Pune/Noida hybrid role.
+CAND_0067643,97,0.857266,AI Research Engineer with 6 years experience in ranking systems; production ML deployment; LLM integration. 4 core AI skills; Pune/Noida hybrid role.
+CAND_0030784,98,0.856695,Data Scientist with 4.4 years experience in production ML deployment; LLM integration; deep AI/ML focus. 5 core AI skills; Pune/Noida hybrid role.
+CAND_0061265,99,0.856049,Recommendation Systems Engineer with 6.6 years experience in ranking systems; embeddings retrieval; production ML deployment. Note: extended notice period.
+CAND_0061339,100,0.8549,Search Engineer with 4.2 years experience in ranking systems; embeddings retrieval; production ML deployment. 2 core AI skills; Pune/Noida hybrid role.

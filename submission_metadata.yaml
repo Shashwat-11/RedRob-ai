@@ -1,0 +1,59 @@
+team_name: "SemanticRank AI"
+
+primary_contact:
+  name: "Team Lead Name"
+  email: "team@example.com"
+  phone: "+91-XXXXXXXXXX"
+
+team_members:
+  - name: "Team Member 1"
+    email: "member1@example.com"
+    role: "ML Engineer"
+  - name: "Team Member 2"
+    email: "member2@example.com"
+    role: "Backend Engineer"
+
+github_repo: "https://github.com/YOUR_USERNAME/redrob-candidate-ranker"
+sandbox_link: "https://huggingface.co/spaces/YOUR_USERNAME/redrob-ranker"
+reproduce_command: "python rank.py --candidates ./candidates.jsonl --artifacts ./artifacts/ --out ./submission.csv"
+
+compute:
+  platform: "Linux Server"
+  cpu_cores: 8
+  ram_gb: 16
+  python_version: "3.11"
+  os: "Linux"
+  uses_gpu_for_inference: false
+  has_network_during_ranking: false
+  pre_computation_required: true
+  pre_computation_time_minutes: 6
+
+ai_tools_used:
+  - "Claude"
+  - "GitHub Copilot"
+
+ai_usage_summary: |
+  Used Claude for architectural design, code review, and pipeline optimization.
+  Used Copilot for autocomplete. No candidate data was fed to any external LLM.
+
+methodology_summary: |
+  Hybrid scoring pipeline with 5 stages:
+  1. Semantic similarity via all-MiniLM-L6-v2 embeddings (35% weight)
+  2. Structured feature scoring from 74 engineered features covering title tier,
+     career substance, skills relevance, experience alignment, location, and education (50% weight)
+  3. Behavioral readiness scoring (15% weight) 
+  4. Multiplicative penalties for keyword stuffing, consulting-only, non-tech titles,
+     timeline inconsistencies, and foreign location
+  5. Rule-based reasoning generation with JD context
+  
+  Key innovation: penalty system that catches keyword-stuffer traps (non-tech titles
+  with AI keywords get 0.15x multiplier) while recognizing genuine talent through
+  career history signals (production ML, ranking, retrieval, LLM deployment experience).
+  Honeypot detection via multi-flag patterns. Runtime <5 seconds on 100K candidates.
+
+declarations:
+  read_submission_spec: true
+  code_is_original_work: true
+  no_collusion: true
+  honeypot_check_done: false
+  reproduction_tested: true

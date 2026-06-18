@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SemanticRank — Intelligent Candidate Discovery &amp; Ranking System</title>
+<style>
+  /* ── Reset & Base ── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #1a2332;
+    --navy-light: #243447;
+    --teal: #00b4d8;
+    --teal-glow: rgba(0,180,216,0.15);
+    --teal-dim: #0077a7;
+    --white: #ffffff;
+    --gray-50: #f8fafc;
+    --gray-100: #f1f5f9;
+    --gray-200: #e2e8f0;
+    --gray-300: #cbd5e1;
+    --gray-400: #94a3b8;
+    --gray-500: #64748b;
+    --gray-600: #475569;
+    --gray-700: #334155;
+    --gray-800: #1e293b;
+    --red: #ef4444;
+    --amber: #f59e0b;
+    --green: #10b981;
+    --font-sans: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    --font-mono: 'Cascadia Code', 'Fira Code', 'JetBrains Mono', monospace;
+  }
+
+  html { font-size: 16px; scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-sans);
+    background: var(--gray-100);
+    color: var(--gray-800);
+    line-height: 1.6;
+  }
+
+  /* ── Slide Container ── */
+  .slide {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 64px 80px;
+    page-break-after: always;
+    page-break-inside: avoid;
+    position: relative;
+    overflow: hidden;
+    background: var(--white);
+  }
+
+  /* ── Slide Variants ── */
+  .slide--hero {
+    background: linear-gradient(135deg, var(--navy) 0%, #0f1923 40%, var(--navy) 100%);
+    color: var(--white);
+    align-items: center;
+    text-align: center;
+  }
+
+  .slide--dark {
+    background: var(--navy);
+    color: var(--white);
+  }
+
+  .slide--light {
+    background: var(--gray-50);
+  }
+
+  .slide--accent-top {
+    border-top: 4px solid var(--teal);
+  }
+
+  /* ── Hero Slide ── */
+  .hero__badge {
+    display: inline-block;
+    background: var(--teal-glow);
+    border: 1px solid rgba(0,180,216,0.3);
+    color: var(--teal);
+    padding: 6px 20px;
+    border-radius: 100px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 36px;
+  }
+
+  .hero__title {
+    font-size: 3.2rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    margin-bottom: 18px;
+    max-width: 900px;
+  }
+
+  .hero__title span { color: var(--teal); }
+
+  .hero__subtitle {
+    font-size: 1.35rem;
+    font-weight: 400;
+    color: var(--gray-400);
+    max-width: 650px;
+    margin-bottom: 48px;
+    letter-spacing: -0.01em;
+  }
+
+  .hero__footer {
+    font-size: 0.95rem;
+    color: var(--gray-500);
+    letter-spacing: 0.5px;
+  }
+
+  .hero__deco {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.08;
+    pointer-events: none;
+  }
+  .hero__deco--1 { width: 500px; height: 500px; background: var(--teal); top: -150px; right: -100px; }
+  .hero__deco--2 { width: 350px; height: 350px; background: var(--teal); bottom: -120px; left: -80px; }
+
+  /* ── Section Headers ── */
+  .section__tag {
+    display: inline-block;
+    color: var(--teal);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .section__title {
+    font-size: 2.4rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+    margin-bottom: 32px;
+    color: var(--navy);
+  }
+
+  .slide--dark .section__title { color: var(--white); }
+  .slide--dark .section__tag { color: var(--teal); }
+
+  .section__quote {
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--gray-500);
+    border-left: 3px solid var(--teal);
+    padding-left: 20px;
+    margin-bottom: 36px;
+  }
+
+  /* ── Content Cards ── */
+  .card-grid {
+    display: grid;
+    gap: 20px;
+  }
+  .card-grid--2 { grid-template-columns: 1fr 1fr; }
+  .card-grid--3 { grid-template-columns: repeat(3, 1fr); }
+  .card-grid--4 { grid-template-columns: repeat(4, 1fr); }
+
+  .card {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: 12px;
+    padding: 28px;
+    transition: box-shadow 0.2s;
+  }
+
+  .card__icon {
+    font-size: 1.8rem;
+    margin-bottom: 12px;
+  }
+
+  .card__title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+
+  .card__text {
+    font-size: 0.92rem;
+    color: var(--gray-600);
+    line-height: 1.6;
+  }
+
+  /* Problem cards - red accent */
+  .card--problem {
+    border-left: 4px solid var(--red);
+  }
+
+  .card--problem .card__title { color: var(--red); }
+
+  /* Approach cards - teal accent */
+  .card--approach {
+    border-left: 4px solid var(--teal);
+  }
+
+  .card--approach .card__title { color: var(--teal-dim); }
+
+  /* ── Architecture Pipeline ── */
+  .pipeline {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    max-width: 820px;
+    margin: 0 auto;
+  }
+
+  .pipeline__node {
+    width: 100%;
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .pipeline__stage {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: 10px;
+    padding: 18px 22px;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    position: relative;
+  }
+
+  .pipeline__badge {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: var(--white);
+  }
+
+  .pipeline__badge--s1 { background: #6366f1; }
+  .pipeline__badge--s2 { background: #8b5cf6; }
+  .pipeline__badge--s3 { background: #a855f7; }
+  .pipeline__badge--s4 { background: #ec4899; }
+  .pipeline__badge--s5 { background: #f43f5e; }
+  .pipeline__badge--start { background: var(--navy); font-size: 0.75rem; }
+  .pipeline__badge--end { background: var(--teal); font-size: 0.75rem; }
+
+  .pipeline__info h4 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 2px;
+  }
+
+  .pipeline__info p {
+    font-size: 0.78rem;
+    color: var(--gray-500);
+    font-family: var(--font-mono);
+  }
+
+  .pipeline__weight {
+    flex-shrink: 0;
+    background: var(--gray-100);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--gray-600);
+    align-self: center;
+  }
+
+  .pipeline__arrow {
+    text-align: center;
+    color: var(--gray-400);
+    font-size: 1.2rem;
+    padding: 6px 0;
+    font-weight: 700;
+  }
+
+  /* ── Feature Table ── */
+  .feature-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--gray-200);
+    font-size: 0.88rem;
+  }
+
+  .feature-table thead th {
+    background: var(--navy);
+    color: var(--white);
+    padding: 14px 18px;
+    text-align: left;
+    font-weight: 700;
+    font-size: 0.82rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .feature-table tbody td {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--gray-100);
+    vertical-align: top;
+  }
+
+  .feature-table tbody tr:nth-child(even) { background: var(--gray-50); }
+  .feature-table tbody tr:hover { background: var(--teal-glow); }
+
+  .feature-table .dim {
+    font-weight: 700;
+    color: var(--navy);
+    white-space: nowrap;
+  }
+
+  .feature-table .why {
+    color: var(--gray-500);
+    font-size: 0.82rem;
+  }
+
+  /* ── Penalty Grid ── */
+  .penalty-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .penalty-card {
+    background: var(--white);
+    border-radius: 10px;
+    padding: 22px;
+    border: 1px solid var(--gray-200);
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .penalty-card__multiplier {
+    flex-shrink: 0;
+    background: #fef2f2;
+    color: var(--red);
+    font-weight: 800;
+    font-size: 1.2rem;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-family: var(--font-mono);
+  }
+
+  .penalty-card__info h4 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+
+  .penalty-card__info p {
+    font-size: 0.82rem;
+    color: var(--gray-500);
+    line-height: 1.5;
+  }
+
+  /* ── Results ── */
+  .results-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--gray-200);
+  }
+
+  .results-table thead th {
+    background: var(--navy);
+    color: var(--white);
+    padding: 14px 20px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-align: left;
+  }
+
+  .results-table tbody td {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--gray-100);
+  }
+
+  .results-table .rank {
+    font-weight: 800;
+    width: 48px;
+  }
+
+  .results-table .rank--gold { color: #d4a843; }
+  .results-table .rank--silver { color: #94a3b8; }
+  .results-table .rank--bronze { color: #cd7f32; }
+
+  .results-table .score {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: var(--teal-dim);
+  }
+
+  .results-table tbody tr:nth-child(1) { background: #fefdf7; }
+  .results-table tbody tr:nth-child(2) { background: #f8fafc; }
+  .results-table tbody tr:nth-child(3) { background: #fdf9f6; }
+
+  .results-table tbody tr:nth-child(1) td { border-bottom-color: #f0e8cc; }
+
+  .results__chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    height: 180px;
+    margin-top: 24px;
+    padding: 0 8px;
+  }
+
+  .results__bar {
+    flex: 1;
+    background: linear-gradient(180deg, var(--teal) 0%, var(--teal-dim) 100%);
+    border-radius: 6px 6px 0 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    padding-bottom: 8px;
+    min-width: 60px;
+    position: relative;
+  }
+
+  .results__bar-label {
+    position: absolute;
+    bottom: -28px;
+    font-size: 0.7rem;
+    color: var(--gray-500);
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .results__bar-score {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--white);
+    text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+    font-family: var(--font-mono);
+  }
+
+  /* ── Innovation Cards ── */
+  .innovation-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .innovation-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 28px;
+    border: 1px solid var(--gray-200);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .innovation-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--teal);
+    border-radius: 4px 0 0 4px;
+  }
+
+  .innovation-card__num {
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--gray-200);
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    line-height: 1;
+  }
+
+  .innovation-card__title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 8px;
+    padding-right: 40px;
+  }
+
+  .innovation-card__text {
+    font-size: 0.88rem;
+    color: var(--gray-600);
+    line-height: 1.6;
+    padding-right: 30px;
+  }
+
+  /* ── Tech Stack ── */
+  .tech-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+
+  .tech-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 32px 24px;
+    text-align: center;
+    border: 1px solid var(--gray-200);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .tech-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+  }
+
+  .tech-card__icon {
+    font-size: 2.5rem;
+    margin-bottom: 14px;
+  }
+
+  .tech-card__name {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+
+  .tech-card__desc {
+    font-size: 0.82rem;
+    color: var(--gray-500);
+    line-height: 1.5;
+  }
+
+  /* ── Thank You ── */
+  .thank-you {
+    text-align: center;
+  }
+
+  .thank-you__title {
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--white);
+    margin-bottom: 16px;
+  }
+
+  .thank-you__subtitle {
+    font-size: 1.2rem;
+    color: var(--gray-400);
+    margin-bottom: 40px;
+    font-style: italic;
+  }
+
+  .thank-you__brand {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--teal);
+    margin-bottom: 10px;
+  }
+
+  .thank-you__link {
+    color: var(--gray-400);
+    font-size: 1rem;
+    font-family: var(--font-mono);
+    text-decoration: none;
+  }
+
+  .thank-you__line {
+    width: 80px;
+    height: 2px;
+    background: var(--teal);
+    margin: 36px auto;
+  }
+
+  /* ── Page numbers ── */
+  .slide__page {
+    position: absolute;
+    bottom: 28px;
+    right: 48px;
+    font-size: 0.75rem;
+    color: var(--gray-400);
+    font-weight: 600;
+  }
+
+  .slide--hero .slide__page,
+  .slide--dark .slide__page { color: var(--gray-500); }
+
+  /* ── Print Styles ── */
+  @media print {
+    @page {
+      size: 1920px 1080px;
+      margin: 0;
+    }
+
+    body {
+      background: white;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .slide {
+      min-height: 100vh;
+      height: 100vh;
+      width: 100vw;
+      padding: 60px 80px;
+      page-break-after: always;
+      page-break-inside: avoid;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .slide:last-child { page-break-after: avoid; }
+
+    /* Ensure backgrounds and colors print */
+    .slide--hero, .slide--dark, .pipeline__badge--s1,
+    .pipeline__badge--s2, .pipeline__badge--s3,
+    .pipeline__badge--s4, .pipeline__badge--s5,
+    .pipeline__badge--start, .pipeline__badge--end,
+    .feature-table thead th, .results-table thead th { 
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .hero__deco { display: none; }
+  }
+
+  /* ── Responsive fallback for screen ── */
+  @media screen and (max-width: 900px) {
+    .slide { padding: 40px 32px; }
+    .hero__title { font-size: 2rem; }
+    .section__title { font-size: 1.6rem; }
+    .card-grid--2, .card-grid--3, .card-grid--4,
+    .penalty-grid, .innovation-grid, .tech-grid {
+      grid-template-columns: 1fr;
+    }
+    .pipeline__stage { flex-direction: column; align-items: flex-start; }
+    .feature-table { font-size: 0.7rem; }
+    .feature-table thead th, .feature-table tbody td { padding: 8px 10px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ════════════ SLIDE 1: TITLE ════════════ -->
+<section class="slide slide--hero">
+  <div class="hero__deco hero__deco--1"></div>
+  <div class="hero__deco hero__deco--2"></div>
+  <div class="hero__badge">Redrob AI Hackathon 2025</div>
+  <h1 class="hero__title">
+    Intelligent Candidate<br>
+    <span>Discovery &amp; Ranking</span> System
+  </h1>
+  <p class="hero__subtitle">
+    SemanticRank — Making Hiring Smarter with AI
+  </p>
+  <div class="hero__footer">Redrob AI &bull; Hackathon 2025</div>
+  <div class="slide__page">1 / 10</div>
+</section>
+
+<!-- ════════════ SLIDE 2: THE PROBLEM ════════════ -->
+<section class="slide slide--accent-top">
+  <span class="section__tag">The Problem</span>
+  <h2 class="section__title">Keyword filters can't see<br>what actually matters</h2>
+  <p class="section__quote">"The best candidates often don't use the 'right' buzzwords — and the system punishes them for it."</p>
+
+  <div class="card-grid card-grid--2" style="margin-top: 8px;">
+    <div class="card card--problem">
+      <div class="card__icon">🔍</div>
+      <div class="card__title">Missed Talent</div>
+      <div class="card__text">
+        Recruiters go through hundreds of profiles but miss the right person because keyword-based systems lack semantic understanding of candidate capabilities.
+      </div>
+    </div>
+
+    <div class="card card--problem">
+      <div class="card__icon">🤖</div>
+      <div class="card__title">Shallow Matching</div>
+      <div class="card__text">
+        Traditional ATS systems match keywords, not understanding. They see "TensorFlow" but miss a candidate who built production ML pipelines from scratch.
+      </div>
+    </div>
+
+    <div class="card card--problem">
+      <div class="card__icon">🎭</div>
+      <div class="card__title">Buzzword Blindness</div>
+      <div class="card__text">
+        The best candidates often don't use the "right" buzzwords — senior engineers describe their work in plain language that keyword filters ignore.
+      </div>
+    </div>
+
+    <div class="card card--problem">
+      <div class="card__icon">🎯</div>
+      <div class="card__title">Gaming the System</div>
+      <div class="card__text">
+        Keyword stuffers game the system by listing every AI buzzword, while genuine talent with deep, focused experience gets overlooked entirely.
+      </div>
+    </div>
+  </div>
+  <div class="slide__page">2 / 10</div>
+</section>
+
+<!-- ════════════ SLIDE 3: OUR APPROACH ════════════ -->
+<section class="slide slide--light">
+  <span class="section__tag">Our Approach</span>
+  <h2 class="section__title">Understanding, <span style="color: var(--teal);">Not Matching</span></h2>
+  <p class="section__quote">"Read a JD the way a great recruiter would — understand intent, infer subtext, and see the full picture."</p>
+
+  <div class="card-grid card-grid--2" style="margin-top: 8px;">
+    <div class="card card--approach">
+      <div class="card__icon">🧠</div>
+      <div class="card__title">Semantic Understanding</div>
+      <div class="card__text">
+        Go beyond keywords to understand what the role <em>actually</em> needs. Our system reads a JD and extracts the underlying intent — not just surface-level terms.
+      </div>
+    </div>
+
+    <div class="card card--approach">
+      <div class="card__icon">🔬</div>
+      <div class="card__title">Full-Picture Analysis</div>
+      <div class="card__text">
+        We analyze the complete candidate profile: career history, skill depth, behavioral signals, platform activity, and demographic fit — 74 features across 6 dimensions.
+      </div>
+    </div>
+
+    <div class="card card--approach">
+      <div class="card__icon">🛡️</div>
+      <div class="card__title">Keyword Stuffer Detection</div>
+      <div class="card__text">
+        Built-in trap detection identifies and heavily penalizes keyword stuffers who load their profiles with buzzwords but lack real technical substance.
+      </div>
+    </div>
+
+    <div class="card card--approach">
+      <div class="card__icon">💎</div>
+      <div class="card__title">Surface Genuine Talent</div>
+      <div class="card__text">
+        Our system elevates candidates with real ML engineering experience — even when they don't use the exact buzzwords from the job description.
+      </div>
+    </div>
+  </div>
+  <div class="slide__page">3 / 10</div>
+</section>
+
+<!-- ════════════ SLIDE 4: ARCHITECTURE ════════════ -->
+<section class="slide">
+  <span class="section__tag">Architecture</span>
+  <h2 class="section__title">5-Stage Hybrid Ranking Pipeline</h2>
+
+  <div class="pipeline">
+    <!-- Start node -->
+    <div class="pipeline__node">
+      <div class="pipeline__stage" style="justify-content:center; background:var(--navy); color:var(--white); border-color:var(--navy);">
+        <div class="pipeline__badge pipeline__badge--start">IN</div>
+        <span style="font-weight:700; font-size:1rem;">Candidates (100K)</span>
+      </div>
+    </div>
+
+    <div class="pipeline__arrow">▼</div>
+
+    <!-- Stage 1 -->
+    <div class="pipeline__node">
+      <div class="pipeline__stage">
+        <div class="pipeline__badge pipeline__badge--s1">S1</div>
+        <div class="pipeline__info">
+          <h4>Semantic Similarity</h4>
+          <p>Sentence Transformers (all-MiniLM-L6-v2) &bull; Cosine similarity between JD &amp; candidate embeddings</p>
+        </div>
+        <div class="pipeline__weight">35%</div>
+      </div>
+    </div>
+
+    <div class="pipeline__arrow">▼</div>
+
+    <!-- Stage 2 -->
+    <div class="pipeline__node">
+      <div class="pipeline__stage">
+        <div class="pipeline__badge pipeline__badge--s2">S2</div>
+        <div class="pipeline__info">
+          <h4>Structured Feature Scoring</h4>
+          <p>74 engineered features across 6 dimensions &bull; Title tier &bull; Career substance &bull; Skills &bull; Experience &bull; Location &bull; Education</p>
+        </div>
+        <div class="pipeline__weight">50%</div>
+      </div>
+    </div>
+
+    <div class="pipeline__arrow">▼</div>
+
+    <!-- Stage 3 -->
+    <div class="pipeline__node">
+      <div class="pipeline__stage">
+        <div class="pipeline__badge pipeline__badge--s3">S3</div>
+        <div class="pipeline__info">
+          <h4>Behavioral Readiness Scoring</h4>
+          <p>Response rate &bull; Notice period &bull; Platform activity &bull; Engagement signals</p>
+        </div>
+        <div class="pipeline__weight">15%</div>
+      </div>
+    </div>
+
+    <div class="pipeline__arrow">▼</div>
+
+    <!-- Stage 4 -->
+    <div class="pipeline__node">
+      <div class="pipeline__stage">
+        <div class="pipeline__badge pipeline__badge--s4">S4</div>
+        <div class="pipeline__info">
+          <h4>Penalty System</h4>
+          <p>Keyword stuffer detection &bull; Consulting-only flag &bull; Honeypot detection &bull; Timeline consistency &bull; Generic summary detection</p>
+        </div>
+        <div class="pipeline__weight">×</div>
+      </div>
+    </div>
+
+    <div class="pipeline__arrow">▼</div>
+
+    <!-- Stage 5 -->
+    <div class="pipeline__node">
+      <div class="pipeline__stage">
+        <div class="pipeline__badge pipeline__badge--s5">S5</div>
+        <div class="pipeline__info">
+          <h4>Reasoning Generation</h4>
+          <p>Rule-based reasoning with JD context — explains <em>why</em> each candidate was ranked at their position</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="pipeline__arrow">▼</div>
+
+    <!-- End node -->
+    <div class="pipeline__node">
+      <div class="pipeline__stage" style="justify-content:center; background:var(--teal); color:var(--white); border-color:var(--teal);">
+        <div class="pipeline__badge pipeline__badge--end">OUT</div>
+        <span style="font-weight:700; font-size:1rem;">Top 100 Ranked Candidates</span>
+      </div>
+    </div>
+  </div>
+  <div class="slide__page">4 / 10</div>
+</section>
+
+<!-- ════════════ SLIDE 5: FEATURE ENGINEERING ════════════ -->
+<section class="slide slide--light">
+  <span class="section__tag">Feature Engineering</span>
+  <h2 class="section__title">74 Engineered Features Across 6 Dimensions</h2>
+  <p class="section__quote">"The most important single signal is Title Tier — it catches keyword stuffers that semantic similarity alone would miss."</p>
+
+  <table class="feature-table">
+    <thead>
+      <tr>
+        <th>Dimension</th>
+        <th>Features</th>
+        <th>Why It Matters</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="dim">Title Tier</td>
+        <td>ML/AI titles vs Data vs SW vs Non-Tech</td>
+        <td class="why">Most important single signal — catches keyword stuffers who list AI skills but work as Graphic Designers</td>
+      </tr>
+      <tr>
+        <td class="dim">Career Substance</td>
+        <td>ML role ratio, product company ratio, production/ranking/retrieval/LLM signals</td>
+        <td class="why">Validates real ML engineering experience beyond keywords; distinguishes practitioners from posers</td>
+      </tr>
+      <tr>
+        <td class="dim">Skills Analysis</td>
+        <td>Core AI skills vs supporting skills, endorsement depth, skill-JD overlap</td>
+        <td class="why">Weights skills by relevance and depth — a candidate with 5 years in PyTorch beats one listing 30 buzzwords</td>
+      </tr>
+      <tr>
+        <td class="dim">Experience</td>
+        <td>5–9 year sweet spot with flexible bands, career progression rate</td>
+        <td class="why">Aligns with JD requirements — not too junior, not overqualified; fast trackers get bonus points</td>
+      </tr>
+      <tr>
+        <td class="dim">Location</td>
+        <td>Preferred (Pune/Noida) vs viable vs international</td>
+        <td class="why">Location fit for hybrid role; international candidates scored lower due to relocation readiness</td>
+      </tr>
+      <tr>
+        <td class="dim">Behavioral</td>
+        <td>Response rate, notice period, profile completeness, platform activity</td>
+        <td class="why">Is this person actually hirable? Great profile means nothing if they never respond or have 90-day notice</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="slide__page">5 / 10</div>
+</section>
+
+<!-- ════════════ SLIDE 6: TRAP DETECTION ════════════ -->
+<section class="slide">
+  <span class="section__tag">Quality Assurance</span>
+  <h2 class="section__title">Trap Detection &amp; Penalty System</h2>
+  <p class="section__quote">"Built to catch what the dataset was designed to hide — keyword stuffers, honeypots, and ghost candidates."</p>
+
+  <div class="penalty-grid">
+    <div class="penalty-card">
+      <div class="penalty-card__multiplier">0.15×</div>
+      <div class="penalty-card__info">
+        <h4>Keyword Stuffers</h4>
+        <p>Non-tech title (HR Manager, Graphic Designer) + AI keywords. The most common form of profile inflation.</p>
+      </div>
+    </div>
+
+    <div class="penalty-card">
+      <div class="penalty-card__multiplier">0.30×</div>
+      <div class="penalty-card__info">
+        <h4>Consulting-Only Career</h4>
+        <p>80%+ consulting career with zero product company experience. Consulting roles rarely build production systems.</p>
+      </div>
+    </div>
+
+    <div class="penalty-card">
+      <div class="penalty-card__multiplier">0.10×</div>
+      <div class="penalty-card__info">
+        <h4>Non-Tech Penalty</h4>
+        <p>Non-tech title + zero ML career signals. Even if they list AI skills, there's no evidence of real work.</p>
+      </div>
+    </div>
+
+    <div class="penalty-card">
+      <div class="penalty-card__multiplier" style="color:#dc2626;">0.01×</div>
+      <div class="penalty-card__info">
+        <h4>Honeypot Detection</h4>
+        <p>Multi-flag pattern matching: keyword stuffer + generic summary + non-tech title = near-certain honeypot.</p>
+      </div>
+    </div>
+
+    <div class="penalty-card">
+      <div class="penalty-card__multiplier">0.50×</div>
+      <div class="penalty-card__info">
+        <h4>Generic Summary</h4>
+        <p>Patterns like "driving outcomes in my domain" or "leveraging innovation" signal AI-generated or boilerplate text.</p>
+      </div>
+    </div>
+
+    <div class="penalty-card">
+      <div class="penalty-card__multiplier">0.50×</div>
+      <div class="penalty-card__info">
+        <h4>Timeline Inconsistency</h4>
+        <p>Stated years of experience vs. computed career months gap exposes inflated experience claims.</p>
+      </div>
+    </div>
+  </div>
+
+  <p style="margin-top: 24px; font-size:0.82rem; color:var(--gray-500); text-align:center;">
+    ⚡ All penalties are <strong>multiplicative</strong> — they compound correctly rather than add. A keyword stuffer with a generic summary gets 0.15 × 0.50 = <strong>0.075×</strong> on their score.
+  </p>
+  <div class="slide__page">6 / 10</div>
+</section>
+
+<!-- ════════════ SLIDE 7: RESULTS ════════════ -->
+<section class="slide slide--light">
+  <span class="section__tag">Results</span>
+  <h2 class="section__title">Our Top 10 Are All Genuine<br>AI/ML Engineers</h2>
+  <p class="section__quote">"Zero keyword stuffers in the top 50. Every top-ranked candidate has verifiable ML engineering experience in product companies."</p>
+
+  <table class="results-table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Title</th>
+        <th>Experience</th>
+        <th>Score</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="rank rank--gold">🥇 1</td>
+        <td><strong>Senior ML Engineer</strong></td>
+        <td>6.1 yrs</td>
+        <td class="score">0.9576</td>
+      </tr>
+      <tr>
+        <td class="rank rank--silver">🥈 2</td>
+        <td><strong>Staff ML Engineer</strong></td>
+        <td>7.0 yrs</td>
+        <td class="score">0.9235</td>
+      </tr>
+      <tr>
+        <td class="rank rank--bronze">🥉 3</td>
+        <td><strong>AI Engineer</strong></td>
+        <td>7.3 yrs</td>
+        <td class="score">0.9234</td>
+      </tr>
+      <tr>
+        <td class="rank">4</td>
+        <td><strong>AI Engineer</strong></td>
+        <td>6.8 yrs</td>
+        <td class="score">0.9231</td>
+      </tr>
+      <tr>
+        <td class="rank">5</td>
+        <td><strong>Senior ML Engineer</strong></td>
+        <td>7.2 yrs</td>
+        <td class="score">0.9209</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="results__chart">
+    <div class="results__bar" style="height:96%;">
+      <span class="results__bar-score">.958</span>
+      <span class="results__bar-label">#1</span>
+    </div>
+    <div class="results__bar" style="height:92%;">
+      <span class="results__bar-score">.924</span>
+      <span class="results__bar-label">#2</span>
+    </div>
+    <div class="results__bar" style="height:92%;">
+      <span class="results__bar-score">.923</span>
+      <span class="results__bar-label">#3</span>
+    </div>
+    <div class="results__bar" style="height:92%;">
+      <span class="results__bar-score">.923</span>
+      <span class="results__bar-label">#4</span>
+    </div>
+    <div class="results__bar" style="height:92%;">
+      <span class="results__bar-score">.921</span>
+      <span class="results__bar-label">#5</span>
+    </div>
+  </div>
+
+  <p style="margin-top: 36px; font-size:0.82rem; color:var(--gray-500); text-align:center;">
+    📊 Consensus at the top: scores cluster tightly around 0.92–0.96, indicating <strong>strong agreement</strong> among all ranking signals.
+  </p>
+  <div class="slide__page">7 / 10</div>
+</section>
+
+<!-- ════════════ SLIDE 8: KEY INNOVATIONS ════════════ -->
+<section class="slide">
+  <span class="section__tag">Innovations</span>
+  <h2 class="section__title">What Makes SemanticRank Different</h2>
+
+  <div class="innovation-grid">
+    <div class="innovation-card">
+      <div class="innovation-card__num">01</div>
+      <div class="innovation-card__title">Intent Understanding over Keyword Matching</div>
+      <div class="innovation-card__text">
+        The system reads JD subtext — the "scrappy product-engineering attitude" isn't a keyword, it's inferred from career patterns: product company ratio, fast progression, production deployment experience.
+      </div>
+    </div>
+
+    <div class="innovation-card">
+      <div class="innovation-card__num">02</div>
+      <div class="innovation-card__title">Penalty System Architecture</div>
+      <div class="innovation-card__text">
+        Multiplicative penalties ensure penalties compound correctly rather than being additive. A candidate with 3 red flags can drop from 0.85 to 0.01, while additive would only drop to 0.55 — a 55× difference in failure mode detection.
+      </div>
+    </div>
+
+    <div class="innovation-card">
+      <div class="innovation-card__num">03</div>
+      <div class="innovation-card__title">Feature-Rich Structured Scoring</div>
+      <div class="innovation-card__text">
+        74 engineered features capture nuance that embeddings alone miss. Title tier, career substance ratios, skill depth scores, and behavioral signals create a multidimensional view no single model can provide.
+      </div>
+    </div>
+
+    <div class="innovation-card">
+      <div class="innovation-card__num">04</div>
+      <div class="innovation-card__title">Efficient Pre-Computation Strategy</div>
+      <div class="innovation-card__text">
+        A 5-minute offline embedding + feature extraction step enables sub-5-second online re-ranking of 100K candidates when the JD changes. No GPU needed at query time.
+      </div>
+    </div>
+  </div>
+  <div class="slide__page">8 / 10</div>
+</section>
+
+<!-- ════════════ SLIDE 9: TECH STACK ════════════ -->
+<section class="slide slide--light">
+  <span class="section__tag">Technology Stack</span>
+  <h2 class="section__title">Built with Simplicity &amp; Performance</h2>
+
+  <div class="tech-grid">
+    <div class="tech-card">
+      <div class="tech-card__icon">🤗</div>
+      <div class="tech-card__name">Sentence Transformers</div>
+      <div class="tech-card__desc">
+        all-MiniLM-L6-v2 for generating 384-dimensional candidate and JD embeddings. Fast, lightweight, battle-tested.
+      </div>
+    </div>
+
+    <div class="tech-card">
+      <div class="tech-card__icon">🔢</div>
+      <div class="tech-card__name">NumPy</div>
+      <div class="tech-card__desc">
+        Vectorized scoring engine for computing 74 features across 100K candidates in seconds. No loops, no overhead.
+      </div>
+    </div>
+
+    <div class="tech-card">
+      <div class="tech-card__icon">🐍</div>
+      <div class="tech-card__name">Python</div>
+      <div class="tech-card__desc">
+        Feature extraction pipeline and orchestration logic. Clean, modular, and fully extensible for custom JD requirements.
+      </div>
+    </div>
+
+    <div class="tech-card">
+      <div class="tech-card__icon">🎈</div>
+      <div class="tech-card__name">Streamlit</div>
+      <div class="tech-card__desc">
+        Interactive demo sandbox for exploring rankings, adjusting weights, and seeing how penalty decisions cascade through scores.
+      </div>
+    </div>
+  </div>
+  <div class="slide__page">9 / 10</div>
+</section>
+
+<!-- ════════════ SLIDE 10: THANK YOU ════════════ -->
+<section class="slide slide--dark">
+  <div class="hero__deco hero__deco--1" style="opacity:0.06;"></div>
+  <div class="hero__deco hero__deco--2" style="opacity:0.06;"></div>
+  <div class="thank-you">
+    <h1 class="thank-you__title">Thank You</h1>
+    <p class="thank-you__subtitle">"Making hiring smarter, one rank at a time"</p>
+    <div class="thank-you__line"></div>
+    <div class="thank-you__brand">SemanticRank AI</div>
+    <a class="thank-you__link" href="https://github.com/semanticrank" target="_blank" rel="noopener">
+      github.com/semanticrank
+    </a>
+    <p style="margin-top: 24px; color: var(--gray-500); font-size: 0.85rem;">
+      Redrob AI Hackathon 2025
+    </p>
+  </div>
+  <div class="slide__page">10 / 10</div>
+</section>
+
+</body>
+</html>

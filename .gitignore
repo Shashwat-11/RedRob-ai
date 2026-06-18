@@ -1,0 +1,31 @@
+# Pre-computed artifacts
+artifacts/
+
+# Data files (too large for repo)
+candidates.jsonl
+candidates.jsonl.gz
+
+# Python
+venv/
+__pycache__/
+*.pyc
+*.egg-info/
+dist/
+
+# OS
+.DS_Store
+Thumbs.db
+._*
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Streamlit exports
+*_export.csv
+
+# Test artifacts
+test_submission.csv
+submission_demo.csv
+artifacts_demo/
